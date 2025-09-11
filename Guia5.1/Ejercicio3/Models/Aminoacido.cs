@@ -1,7 +1,6 @@
-﻿namespace Ejercicio3.Models
+﻿namespace Ejercicio3.Models;
+
+public class Aminoacido
 {
-    public class Aminoacido
-    {
-        public string Descripcion { get; set; }
-    }
+    public string Descripcion { get; set; }
 }

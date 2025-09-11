@@ -6,13 +6,12 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
-namespace Ejercicio2.Models
+namespace Ejercicio2.Models;
+
+public class StringProcesableImpl:IProcesable
 {
-    public class StringProcesableImpl:IProcesable
+    public Intimacion Procesar(string contenido)
     {
-        public Intimacion Procesar(string contenido)
-        {
-            return null;
-        }
+        return null;
     }
 }

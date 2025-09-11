@@ -1,7 +1,6 @@
-﻿namespace Ejercicio3.Models
+﻿namespace Ejercicio3.Models;
+
+public class Secuencia
 {
-    public class Secuencia
-    {
-        public Proteina Proteina { get; private set; }
-    }
+    public Proteina Proteina { get; private set; }
 }
