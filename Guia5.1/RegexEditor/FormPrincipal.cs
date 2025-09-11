@@ -23,29 +23,36 @@ namespace RegexEditor
 
         private void btnVerResultado_Click(object sender, EventArgs e)
         {
-            string contenido = tbContenido.Text;
-            string patron = tbPatron.Text;
-
-            tbResultado.Text = "";
-            Match m = Regex.Match(contenido, patron);
-
-            if (m.Success == false)
-                tbResultado.Text = "no hay resultado";
-
-            while (m.Success)
+            try
             {
-                if (chxEsGrupo.Checked == false)
+                string contenido = tbContenido.Text;
+                string patron = tbPatron.Text;
+
+                tbResultado.Text = "";
+                Match m = Regex.Match(contenido, patron);
+
+                if (m.Success == false)
+                    tbResultado.Text = "no hay resultado";
+
+                while (m.Success)
                 {
-                    tbResultado.Text = m.Value;
-                }
-                else
-                {
-                    for (int n = 1; n < m.Groups.Count; n++)
+                    if (chxEsGrupo.Checked == false)
                     {
-                        tbResultado.Text += m.Groups[n].Value + "\r\n";
+                        tbResultado.Text = m.Value;
                     }
+                    else
+                    {
+                        for (int n = 1; n < m.Groups.Count; n++)
+                        {
+                            tbResultado.Text += m.Groups[n].Value + "\r\n";
+                        }
+                    }
+                    m = m.NextMatch();
                 }
-                m = m.NextMatch();
+            }
+            catch (Exception ex)
+            {
+                tbResultado.Text = $"{ex.Message}, stacktrace:{ex.StackTrace}";
             }
         }
 
